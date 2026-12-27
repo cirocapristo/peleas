@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Peleas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥊</text></svg>" />
+</head>
+<body>
+  <canvas id="lienzo"></canvas>
+  <canvas id="cortes" aria-hidden="true"></canvas>
+  <div id="cielo"></div>
+  <div id="ciego" aria-hidden="true"></div>
+  <div id="roto" aria-hidden="true">
+    <svg viewBox="0 0 160 90" preserveAspectRatio="none"><path d="M96 34 L70 0 M96 34 L118 0 M96 34 L160 18 M96 34 L160 58 M96 34 L128 90 M96 34 L84 90 M96 34 L36 90 M96 34 L0 62 M96 34 L0 20 M80 14 L108 15 L133 26 L131 47 L111 60 L89 64 L70 57 L54 46 L60 24 Z M60 6 L138 10 M150 38 L142 74 L98 80 L48 78 L24 54 L32 22"/></svg>
+    <div class="creditos"><p>PELEAS</p><p>Dirección<br>Punto Final</p><p>Golpes<br>Gancho, Bronca y Mollera</p><p>Catering<br>Kumo Ramen</p><p>Música<br>Bis</p><p>Puertas<br>Portazo</p><p>Mieles<br>Panal</p><p>Refrescos<br>Tilín</p><p>Siestas<br>Bostezo y Mota</p><p>FIN</p></div>
+  </div>
+  <div id="ganoyo" aria-hidden="true">
+    <svg viewBox="0 0 1000 80" preserveAspectRatio="none"><path pathLength="1" d="M20 20 L980 34 L40 48 L970 66 L30 40 L975 16"/></svg>
+    <svg class="letras" viewBox="0 0 640 130"><g class="tinta"><g id="letrasGano"><path d="M88 32 Q55 8 28 40 Q8 80 36 108 Q68 124 90 96 L90 72 L62 74"/><path d="M112 112 L146 20 L184 114 M126 82 L172 78"/><path d="M208 114 L212 22 L270 110 L274 18"/><path d="M340 22 Q296 24 300 68 Q306 116 346 110 Q386 100 380 60 Q374 22 336 24"/><path d="M440 20 L472 66 L508 16 M472 66 L470 114"/><path d="M568 22 Q524 24 528 68 Q534 116 574 110 Q614 100 608 60 Q602 22 564 24"/></g></g><use href="#letrasGano"/></svg>
+  </div>
+  <div id="tele" aria-hidden="true"><i></i></div>
+
+  <div id="marcador" hidden>
+    <div class="lado">
+      <div class="fila"><span id="nombre0"></span><span id="rondas0" class="rondas"></span></div>
+      <div class="barra"><i id="dano0" class="dano"></i><i id="vida0" class="vida"></i></div>
+      <div class="barra fina"><i id="guardia0" class="guardia"></i></div>
+      <div class="barra fina"><i id="energia0" class="energia"></i></div>
+      <div id="pareja2" class="pareja" hidden><span id="nombre2"></span><div class="barra media"><i id="dano2" class="dano"></i><i id="vida2" class="vida"></i></div></div>
+    </div>
+    <div id="tiempo">60</div>
+    <div class="lado derecha">
+      <div class="fila"><span id="nombre1"></span><span id="rondas1" class="rondas"></span></div>
+      <div class="barra"><i id="dano1" class="dano"></i><i id="vida1" class="vida"></i></div>
+      <div class="barra fina"><i id="guardia1" class="guardia"></i></div>
+      <div class="barra fina"><i id="energia1" class="energia"></i></div>
+      <div id="pareja3" class="pareja" hidden><span id="nombre3"></span><div class="barra media"><i id="dano3" class="dano"></i><i id="vida3" class="vida"></i></div></div>
+    </div>
+  </div>
+
+  <div id="hudArena" hidden>
+    <div id="arenaQuedan" class="chapa"></div>
+    <div id="arenaNube" class="chapa"></div>
+    <canvas id="arenaMapa" width="160" height="160" class="chapa" aria-hidden="true"></canvas>
+    <div id="arenaAviso" role="status"></div>
+    <i id="arenaPunto" aria-hidden="true"></i>
+    <div id="arenaDano" aria-hidden="true"></div>
+    <div id="arenaYo">
+      <div class="fila"><b id="arenaNombre"></b><span id="arenaEstrellas"></span></div>
+      <div class="barra"><i id="arenaVida" class="vida"></i><em id="arenaPuntos"></em></div>
+      <div class="balas"><i></i><i></i><i></i></div>
+      <div class="barra fina"><i id="arenaCarga"></i></div>
+    </div>
+    <div id="arenaAyuda"></div>
+  </div>
+
+  <div id="ulti" hidden></div>
+  <div id="aviso" role="status"><strong id="mensaje"></strong><span id="submensaje"></span></div>
+  <div id="final" class="botonera" hidden>
+    <button id="revancha" class="principal" type="button">Revancha</button>
+    <button id="cambiar" type="button">Cambiar personajes</button>
+  </div>
+
+  <div id="ayuda" hidden>
+    <span><kbd>A</kbd><kbd>D</kbd> mover</span><span><kbd>W</kbd> saltar</span>
+    <span><kbd>J</kbd> puñetazo</span><span><kbd>K</kbd> patada</span><span><kbd>L</kbd> bloquear</span><span id="ayudaPoder"><kbd>I</kbd> <span id="textoPoder"></span></span><span><kbd>Esc</kbd> pausa</span>
+  </div>
+
+  <div id="cartera" hidden>
+    <span class="bolsa"><i class="copa" role="img" aria-label="Copas"></i><span id="copas">0</span></span>
+    <span class="bolsa dinero"><i class="moneda" role="img" aria-label="Monedas"></i><span id="monedas">0</span></span>
+  </div>
+
+  <main id="inicio" hidden>
+    <h1>PELEAS</h1>
+    <nav>
+      <button id="abrirTienda" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20v20h32V20" fill="#ffe7b0"/><path d="M5 9h38l2 9c0 7-8 7-8 1 0 6-9 6-9 0 0 6-8 6-8 0 0 6-9 6-9 0 0 6-8 6-8-1z" fill="#ff5a6e"/><path d="M19 40V28h10v12" fill="#59b8ff"/></svg>Tienda</button>
+      <button id="abrirLuchadores" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 22c-5-9 2-16 13-16 12 0 18 7 16 17l-4 9H16z" fill="#ff5a6e"/><path d="M12 22c-4 5 0 11 6 9l6-3" fill="#ff8a96"/><path d="M15 32h23v10H15z" fill="#fff6e6"/></svg>Luchadores</button>
+    </nav>
+    <div id="placas"></div>
+    <div class="abajo">
+      <div id="camaras" role="group" aria-label="Cámara" hidden></div>
+      <button id="abrirModos" type="button"><small>Modo de juego</small><strong id="nombreModo"></strong><span>Campo: <b id="nombreMapa"></b></span><span id="rivalInicio"></span></button>
+      <button id="empezar" type="button">¡JUGAR!</button>
+    </div>
+  </main>
+
+  <section id="modos" hidden aria-label="Modo de juego">
+    <h2>Elige modo</h2>
+    <div id="modo" role="group" aria-label="Modo de juego"></div>
+    <button id="cerrarModos" type="button">Volver</button>
+  </section>
+
+  <div id="tienda" class="panel" hidden>
+    <section class="elegir"><h2>Tienda de skins y mascotas</h2><div id="tiendaPersonajes" class="opciones"></div></section>
+    <div id="tiendaSkins"></div>
+    <p id="tiendaTexto" role="status"></p>
+    <div class="pie">
+      <button id="cerrarTienda" type="button">Volver</button>
+      <button id="comprar" class="principal" type="button"></button>
+    </div>
+  </div>
+  <div id="menu" class="panel" hidden>
+    <section class="elegir"><div class="titulo"><h2 id="tituloElige">Elige tu luchador</h2><div id="quien" class="niveles" role="group" aria-label="Para quién eliges" hidden></div></div><div id="elige0" class="opciones"></div></section>
+    <div class="pie"><button id="listo" class="principal" type="button">Elegir</button></div>
+  </div>
+
+  <div id="pausa" hidden>
+    <strong>Pausa</strong>
+    <div class="botonera">
+      <button id="seguir" class="principal" type="button">Seguir</button>
+      <button id="salir" type="button">Salir al menú</button>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
