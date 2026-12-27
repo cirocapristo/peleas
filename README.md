@@ -6,6 +6,10 @@ Hecho con TypeScript, Three.js, Rapier y Vite.
 
 ## Jugar
 
+En el navegador: https://cirocapristo.github.io/peleas/
+
+O en tu ordenador:
+
 ```
 npm install
 npm run dev
